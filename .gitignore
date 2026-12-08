@@ -1,0 +1,14 @@
+# the built binary
+/fda-ph-product-registration-dossier
+/fda-ph-product-registration-dossier.exe
+
+# the dossier — the owner's business and product details, never commit them
+*-data.json
+*-data.json.tmp-*
+
+# editor and OS litter
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>FDA-PH Product Registration Dossier · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> FDA-PH Registration Dossier <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <span class="tag" id="data-file" title="Where your dossier is stored"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Food · Philippines</p>
+    <h1>FDA licence to operate and product registration dossier</h1>
+    <p class="lede">Screen each product, get the document pack for your business and that product, estimate the fees at your own schedule, and track the LTO, then each CPR, with reminders.</p>
+    <div class="who">
+      <span class="pill">Processed-food micro-manufacturers, repackers, traders</span>
+      <span class="pill reg">AO 2014-0029 · AO 2014-0030 · AO 153 s. 2004 · RA 9711</span>
+      <span class="pill">Runs on your machine</span>
+    </div>
+  </section>
+
+  <div class="siteline">
+    <p class="hint">Nothing here is sent to the FDA. You file on the FDA eServices portal yourself; this keeps the pack and the dates.</p>
+    <div class="field">
+      <label for="asof">As of <span class="hint">today, or a day ahead</span></label>
+      <div class="inp"><input type="date" id="asof"></div>
+    </div>
+  </div>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="overview" aria-pressed="true">Overview</button>
+    <button type="button" data-tab="lto" aria-pressed="false">Business &amp; LTO</button>
+    <button type="button" data-tab="products" aria-pressed="false">Products &amp; classifier</button>
+    <button type="button" data-tab="cpr" aria-pressed="false">CPR packs</button>
+    <button type="button" data-tab="fees" aria-pressed="false">Fee estimate</button>
+    <button type="button" data-tab="settings" aria-pressed="false">Planning settings</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <!-- overview -->
+  <section class="card panel" id="panel-overview">
+    <h2>What needs doing</h2>
+    <ul class="reminders" id="reminders"></ul>
+    <h3 class="sub">LTO first, then each CPR</h3>
+    <div class="tablewrap">
+      <table class="breakdown" id="timeline">
+        <thead><tr><th>Application</th><th>Screening</th><th>File by</th><th>Approved by</th><th>Basis</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="note">Dates not yet recorded are projections from your planning settings, which are assumptions and not FDA processing times. A CPR is filed under a valid LTO, so no CPR is projected to file before the LTO's approval.</p>
+  </section>
+
+  <!-- business and LTO -->
+  <section class="card panel" id="panel-lto" hidden>
+    <h2>The establishment</h2>
+    <form id="business-form">
+      <div class="row2">
+        <div class="field"><label for="b-name">Business name</label><input type="text" id="b-name" maxlength="200"></div>
+        <div class="field"><label for="b-address">Plant or office address</label><input type="text" id="b-address" maxlength="300"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="b-entity">Registered as</label>
+          <select id="b-entity">
+            <option value="sole">Sole proprietor (DTI)</option>
+            <option value="partnership">Partnership (SEC)</option>
+            <option value="corporation">Corporation (SEC)</option>
+            <option value="cooperative">Cooperative (CDA)</option>
+          </select></div>
+        <div class="field"><label for="b-activity">Activity <span class="hint">what the LTO is for</span></label>
+          <select id="b-activity">
+            <option value="manufacturer">Manufacturer</option>
+            <option value="repacker">Repacker</option>
+            <option value="trader">Trader (a toll manufacturer makes your brand)</option>
+            <option value="importer">Importer</option>
+            <option value="distributor">Distributor / wholesaler</option>
+          </select></div>
+      </div>
+      <label class="check"><input type="checkbox" id="b-rep"> Someone other than the owner or an officer will file and deal with the FDA</label>
+      <div class="btnrow"><button class="btn primary" type="submit">Save establishment</button></div>
+    </form>
+
+    <h3 class="sub">LTO document pack <span class="progress" id="lto-progress"></span></h3>
+    <div id="lto-checklist"></div>
+
+    <h3 class="sub">LTO application</h3>
+    <form class="stage-form" id="lto-form" data-scope="lto"></form>
+  </section>
+
+  <!-- products -->
+  <section class="card panel" id="panel-products" hidden>
+    <h2>Products and the classifier</h2>
+    <form id="product-form">
+      <input type="hidden" id="p-id">
+      <div class="row3">
+        <div class="field"><label for="p-name">Product name</label><input type="text" id="p-name" maxlength="200" required></div>
+        <div class="field"><label for="p-brand">Brand</label><input type="text" id="p-brand" maxlength="200"></div>
+        <div class="field"><label for="p-variants">Variants <span class="hint">flavours or formulations</span></label><input type="number" id="p-variants" min="1" max="500" step="1" value="1"></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="p-kind">What it is</label>
+          <select id="p-kind">
+            <option value="processed">Processed or prepackaged food</option>
+            <option value="supplement">Food supplement</option>
+            <option value="infant">Food for infants and young children</option>
+            <option value="water">Packaged drinking water</option>
+            <option value="raw_agri">Fresh, unprocessed produce</option>
+            <option value="raw_meat">Fresh meat, poultry or fish</option>
+          </select></div>
+        <div class="field"><label for="p-storage">Kept</label>
+          <select id="p-storage">
+            <option value="shelf_stable">At room temperature</option>
+            <option value="chilled">Chilled</option>
+            <option value="frozen">Frozen</option>
+          </select></div>
+        <div class="field"><label for="p-staple">Staple covered by law</label>
+          <select id="p-staple">
+            <option value="">None of these</option>
+            <option value="rice">Rice</option>
+            <option value="flour">Wheat flour</option>
+            <option value="sugar">Refined sugar</option>
+            <option value="oil">Cooking oil</option>
+            <option value="salt">Salt</option>
+          </select></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="p-ph">pH <span class="hint">measured; blank if not</span></label><input type="text" id="p-ph" inputmode="decimal" placeholder="e.g. 4.2"></div>
+        <div class="field"><label for="p-aw">Water activity <span class="hint">measured; blank if not</span></label><input type="text" id="p-aw" inputmode="decimal" placeholder="e.g. 0.65"></div>
+      </div>
+      <div class="checks">
+        <label class="check"><input type="checkbox" id="p-hermetic"> Hermetically sealed (can, sealed jar, retort pouch)</label>
+        <label class="check"><input type="checkbox" id="p-acidified"> Acidified (acid added to bring a low-acid food down)</label>
+        <label class="check"><input type="checkbox" id="p-rte"> Ready to eat without cooking</label>
+        <label class="check"><input type="checkbox" id="p-meat"> Made mainly of meat</label>
+        <label class="check"><input type="checkbox" id="p-organic"> Label says organic</label>
+        <label class="check"><input type="checkbox" id="p-claims"> Label makes nutrient or health claims</label>
+      </div>
+      <div class="result-primary" id="classify-preview" aria-live="polite"></div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit" id="p-save">Add product</button>
+        <button class="btn ghost" type="button" id="p-clear">Clear form</button>
+      </div>
+    </form>
+    <h3 class="sub">Your products</h3>
+    <div class="tablewrap">
+      <table class="breakdown" id="product-table">
+        <thead><tr><th>Product</th><th>Screening</th><th class="num">Variants</th><th>Pack</th><th>CPR</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="product-empty">No products yet. Answer the questions above and add one.</p>
+    <p class="note">The screening is this tool's, from the answers you give, and decides which documents and how much lead time the plan assumes. The FDA assigns the official product category when it evaluates your application.</p>
+  </section>
+
+  <!-- CPR packs -->
+  <section class="card panel" id="panel-cpr" hidden>
+    <h2>Certificate of product registration, per product</h2>
+    <div id="cpr-list"></div>
+    <p class="empty" id="cpr-empty">Add a product first.</p>
+    <div class="btnrow"><button class="btn ghost" type="button" id="print">Print the dossier</button></div>
+  </section>
+
+  <!-- fees -->
+  <section class="card panel" id="panel-fees" hidden>
+    <h2>Fee estimate for applications not yet filed</h2>
+    <div class="result-primary"><div class="k">Still to pay</div><div class="v" id="fee-total"></div><div class="sub" id="fee-sub"></div></div>
+    <ul class="reminders" id="fee-warnings"></ul>
+    <div class="tablewrap">
+      <table class="breakdown" id="fee-table">
+        <thead><tr><th>Line</th><th class="num">Count</th><th class="num">Each</th><th class="num">Fees</th><th class="num">Surcharge</th><th class="num">Total</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <h3 class="sub">Your fee schedule <span class="hint">check current rules — enter the amounts from the current FDA fee schedule</span></h3>
+    <form id="fee-form">
+      <div class="row2">
+        <div class="field"><label for="f-lto">LTO fee</label><div class="inp has-pre"><span class="pre">₱</span><input type="text" id="f-lto" inputmode="decimal"></div></div>
+        <div class="field"><label for="f-lrf">Legal Research Fund surcharge, % <span class="hint">commonly 1% — check current rules</span></label><input type="text" id="f-lrf" inputmode="decimal"></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="f-low">CPR fee per variant, lower tier</label><div class="inp has-pre"><span class="pre">₱</span><input type="text" id="f-low" inputmode="decimal"></div></div>
+        <div class="field"><label for="f-medium">CPR fee per variant, medium tier</label><div class="inp has-pre"><span class="pre">₱</span><input type="text" id="f-medium" inputmode="decimal"></div></div>
+        <div class="field"><label for="f-high">CPR fee per variant, higher tier</label><div class="inp has-pre"><span class="pre">₱</span><input type="text" id="f-high" inputmode="decimal"></div></div>
+      </div>
+      <div class="field"><label for="f-lrfmin">Surcharge minimum per payment <span class="hint">commonly ₱10 — check current rules</span></label><div class="inp has-pre"><span class="pre">₱</span><input type="text" id="f-lrfmin" inputmode="decimal"></div></div>
+      <h3 class="sub">Other costs <span class="hint">notarization, laboratory, process study — no surcharge added</span></h3>
+      <div id="other-lines"></div>
+      <div class="btnrow">
+        <button class="btn ghost" type="button" id="add-line">Add a cost line</button>
+        <button class="btn primary" type="submit">Save fee schedule</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- settings -->
+  <section class="card panel" id="panel-settings" hidden>
+    <h2>Planning settings</h2>
+    <p class="hint">Every number here is an assumption you set, not an FDA processing time. RA 11032 requires agencies to publish processing times in a Citizen's Charter; check the FDA's, and your own experience, and set these to match.</p>
+    <form id="settings-form">
+      <div class="row3">
+        <div class="field"><label for="s-prepare">Days to finish a pack</label><input type="number" id="s-prepare" min="0" max="730"></div>
+        <div class="field"><label for="s-lto">LTO: days from filing to approval</label><input type="number" id="s-lto" min="0" max="730"></div>
+        <div class="field"><label for="s-follow">Follow up after days without word</label><input type="number" id="s-follow" min="1" max="730"></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="s-low">CPR, lower tier: days to approval</label><input type="number" id="s-low" min="0" max="730"></div>
+        <div class="field"><label for="s-medium">CPR, medium tier</label><input type="number" id="s-medium" min="0" max="730"></div>
+        <div class="field"><label for="s-high">CPR, higher tier</label><input type="number" id="s-high" min="0" max="730"></div>
+      </div>
+      <div class="field"><label for="s-tiers">Expiry reminders, days before <span class="hint">comma separated, e.g. 120, 60, 30</span></label><input type="text" id="s-tiers"></div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Save settings</button>
+        <button class="btn ghost" type="button" id="s-defaults">Restore defaults</button>
+      </div>
+    </form>
+    <p class="note">This tool asserts no LTO or CPR validity period. Type the expiry date printed on each certificate.</p>
+  </section>
+
+  <p class="note">A planning aid, not legal advice and not a filing service. Requirements, fees and forms change: confirm every item with the FDA before you file.</p>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

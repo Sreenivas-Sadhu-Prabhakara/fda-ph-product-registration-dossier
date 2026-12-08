@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>FDA-PH Product Registration Dossier · Open MSME</title>
+<meta name="description" content="A free, single-binary tool for Philippine processed-food micro-manufacturers: screen each product, get the LTO and CPR document pack for your business and product, estimate the fees at your own schedule, and track the LTO-then-CPR stages with reminders.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> FDA-PH Registration Dossier <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Food · Philippines</p>
+    <h1>FDA licence to operate and product registration dossier</h1>
+    <p class="lede">Getting an FDA licence to operate and a certificate of product registration for a processed food is opaque, and fixers charge heavily for knowing the pack and the order. This tool puts the pack, the order and the dates on your own machine.</p>
+    <div class="who">
+      <span class="pill">Packaged and processed-food micro-manufacturers</span>
+      <span class="pill reg">AO 2014-0029 · AO 2014-0030 · AO 153 s. 2004 · RA 9711</span>
+      <span class="pill">One binary, runs on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>What it does</h2>
+    <p>A food establishment first needs a <strong>licence to operate (LTO)</strong> from the Food and Drug Administration. Each processed-food product it puts on the market then needs a <strong>certificate of product registration (CPR)</strong>, filed under that valid LTO. The tool keeps one dossier for the establishment and its products and does four things with it.</p>
+    <ol class="steps">
+      <li><strong>Screens each product.</strong> A short questionnaire — what it is, how it is kept, whether it is hermetically sealed or acidified, its measured pH and water activity, whether it is a staple covered by a fortification or iodization law, and what the label claims — places it in a lower, medium or higher screening tier and says why in words. Fresh, unprocessed produce and fresh meat are flagged as outside FDA processed-food registration.</li>
+      <li><strong>Lists the exact pack.</strong> The LTO pack follows how the business is registered (DTI, SEC or CDA) and what it does (manufacturer, repacker, trader, importer, distributor). Each product's CPR pack follows its screening: a low-acid canned food adds a validated thermal process, an acidified food adds pH control records, fortified staples and salt add their law's item, a supplement adds its label statement. Every item carries its basis and a <em>notarize — confirm</em> marker where it is usually notarized; you mark each one ready or not applicable and note where the paper is kept.</li>
+      <li><strong>Estimates the fees.</strong> At <em>your</em> fee schedule, for applications not yet filed: the LTO, each product's CPR times its variants, a per-payment surcharge with its floor, and your other costs. All amounts are exact to the centavo.</li>
+      <li><strong>Tracks LTO, then CPR.</strong> Stages from preparing to approved for the LTO and for every CPR. The tool refuses to record an application as filed while required documents are pending, and refuses to record a CPR as filed before the LTO is approved or after it has expired. Reminders cover follow-ups on quiet applications, deadlines on a notice of deficiency, and expiry tiers; a timeline projects when each product can reach the market.</li>
+    </ol>
+
+    <h2>Worked example</h2>
+    <p>A sole-proprietor manufacturer in Iloilo makes <strong>banana chips</strong> (shelf-stable, water activity 0.40) and <strong>chicken adobo in cans</strong> (hermetically sealed, pH 6.1, water activity 0.97, two flavours). On 1 March 2027, with nothing filed yet:</p>
+    <pre>Screening
+  Banana chips          lower tier   water activity 0.400 at or below 0.85
+  Chicken adobo in can  higher tier  low-acid canned food: needs a validated thermal process
+
+Timeline (default planning settings — assumptions, not FDA times)
+  LTO                   file by 2027-03-31   approved by 2027-05-30
+  Banana chips  CPR     file by 2027-05-30   approved by 2027-06-29   (waits on the LTO)
+  Chicken adobo CPR     file by 2027-05-30   approved by 2027-09-27   (waits on the LTO)
+
+Fee estimate at an illustrative schedule you typed in
+(LTO ₱5,000, CPR ₱500 lower / ₱2,000.50 higher per variant, surcharge 1% min ₱10)
+  LTO                         1 × ₱5,000.00   surcharge ₱50.00    ₱5,050.00
+  Banana chips CPR            1 × ₱500.00     surcharge ₱10.00      ₱510.00
+  Chicken adobo CPR           2 × ₱2,000.50   surcharge ₱40.02    ₱4,041.02
+  Total                                                         ₱9,601.02</pre>
+    <p>The amounts above are illustrative inputs, not FDA fees. The tool ships every FDA fee at nought and warns until you enter the current amounts.</p>
+
+    <h2>The rules it implements</h2>
+    <ul>
+      <li><strong>LTO before CPR.</strong> Food establishment licensing and processed-food registration under FDA <strong>Administrative Order No. 2014-0029</strong>; the tool will not record a CPR as filed without an approved, unexpired LTO.</li>
+      <li><strong>Labelling.</strong> The label item checks against <strong>Administrative Order No. 2014-0030</strong> on the labelling of prepackaged food.</li>
+      <li><strong>GMP.</strong> A manufacturer's or repacker's pack includes a self-assessment against <strong>Administrative Order No. 153, s. 2004</strong>, the current good manufacturing practice guidelines for food.</li>
+      <li><strong>Operating under a valid LTO.</strong> The Food and Drug Administration Act of 2009 (<strong>RA 9711</strong>); the tool flags a product whose CPR is on record while the LTO has lapsed.</li>
+      <li><strong>Who regulates fresh food.</strong> The Food Safety Act of 2013 (<strong>RA 10611</strong>) places fresh, primary food with Department of Agriculture agencies; the classifier says so instead of building a CPR pack.</li>
+      <li><strong>Fortification and iodization.</strong> The Philippine Food Fortification Act of 2000 (<strong>RA 8976</strong>) for rice, wheat flour, refined sugar and cooking oil; the ASIN Law (<strong>RA 8172</strong>) for salt.</li>
+      <li><strong>Infant foods and organic claims.</strong> The Milk Code (<strong>Executive Order No. 51</strong>) for breastmilk substitutes; the Organic Agriculture Act of 2010 (<strong>RA 10068</strong>) for an organic claim.</li>
+      <li><strong>Low-acid and acidified foods.</strong> The tier uses the internationally used hurdles — pH 4.6 and water activity 0.85 — at which <em>Clostridium botulinum</em> can or cannot grow in a sealed container.</li>
+    </ul>
+
+    <h2>Install &amp; run</h2>
+    <p>One binary, nothing outside the Go standard library. With Go 1.25 or later:</p>
+    <pre>git clone https://github.com/Sreenivas-Sadhu-Prabhakara/fda-ph-product-registration-dossier
+cd fda-ph-product-registration-dossier
+go build -o fda-ph-product-registration-dossier .
+./fda-ph-product-registration-dossier
+
+# choose a different port or data file
+./fda-ph-product-registration-dossier -addr 127.0.0.1:8137 -data ~/fda-dossier.json
+
+# run the tests
+go test ./...</pre>
+    <p>Then open <code>http://127.0.0.1:8080/</code>. It binds to the loopback address and makes no outbound network call of any kind: no telemetry, no update check, no connection to the FDA eServices portal. Everything is kept in one JSON file written atomically with owner-only permissions. No document is uploaded; each checklist item carries a note of where the paper is kept.</p>
+
+    <h2>Features</h2>
+    <div class="featgrid">
+      <div class="feat"><h3>Product classifier</h3><p>Lower, medium or higher screening tier with its reasons, plus the flags that add documents. Unmeasured pH or water activity is treated as the riskier case and adds a measurement item.</p></div>
+      <div class="feat"><h3>Exact document pack</h3><p>LTO pack by entity and activity; CPR pack by screening, with basis and notarization markers on every item.</p></div>
+      <div class="feat"><h3>Gated stages</h3><p>No filing with required documents pending; no CPR filed before the LTO is approved or after it expires.</p></div>
+      <div class="feat"><h3>Reminders</h3><p>Follow up after a quiet spell, respond to a notice of deficiency by its date, renew before expiry at tiers you set.</p></div>
+      <div class="feat"><h3>Market-date timeline</h3><p>LTO, then each CPR, projected from your planning settings and replaced by the real dates as you record them.</p></div>
+      <div class="feat"><h3>Fee estimate</h3><p>Exact centavo arithmetic at your schedule, per variant, with a per-payment surcharge and its floor.</p></div>
+    </div>
+
+    <h2>Scope and accuracy</h2>
+    <div class="note">
+      <p><strong>No FDA fee, processing time or validity period is asserted.</strong> Fees start at nought and warn until you enter the current schedule. The surcharge defaults to 1% with a ₱10 floor, labelled <em>check current rules</em>. Lead times are planning assumptions you set; RA 11032 requires agencies to publish their processing times in a Citizen's Charter, and you should set the tool to match the FDA's and your own experience. LTO and CPR expiry dates are typed from the certificates.</p>
+      <p><strong>The screening tier is not the FDA's product category.</strong> The FDA assigns the official category when it evaluates the application. Items whose basis is common practice rather than a named rule are labelled <em>check current rules</em>, and the current requirement list on the FDA eServices portal always wins.</p>
+      <p>A planning aid, not legal advice and not a filing service. It files nothing and is connected to no government system.</p>
+    </div>
+
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>
